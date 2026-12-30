@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", Georgia, serif;
+}
+
+:root {
+  --theme-night: 0;
+  --theme-dusk: 0;
+  --surface-canvas: #ffffff;
+  --surface-card: rgba(255, 255, 255, 0.95);
+  --surface-card-strong: rgba(255, 255, 255, 0.99);
+  --surface-subtle: rgba(0, 0, 0, 0.045);
+  --surface-border: rgba(0, 0, 0, 0.13);
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --text-muted: #262f3a;
+  --accent-gold: #8a5a00;
+  --accent-gold-soft: rgba(180, 122, 16, 0.12);
+  --accent-teal: #0b4a54;
+  --eye-warm-overlay: rgba(255, 168, 76, 0);
+}
+
+.dark {
+  --surface-canvas: #0b191e;
+  --surface-card: rgba(14, 30, 36, 0.76);
+  --surface-card-strong: rgba(12, 26, 31, 0.92);
+  --surface-subtle: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.11);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-gold: #e5c372;
+  --accent-gold-soft: rgba(212, 175, 95, 0.16);
+  --accent-teal: #5cb8c2;
+}
+
+@layer base {
+  html {
+    font-family: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+    direction: rtl;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 1.2s ease, color 0.8s ease;
+  }
+
+  body {
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+  }
+
+  button, nav, header {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+.theme-card {
+  background-color: var(--surface-card);
+  border-color: var(--surface-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: background-color 1.2s ease, border-color 1s ease, color 0.8s ease;
+}
+
+.theme-card-strong {
+  background-color: var(--surface-card-strong);
+  border-color: var(--surface-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transition: background-color 1.2s ease, border-color 1s ease, color 0.8s ease;
+}
+
+.theme-subtle {
+  background-color: var(--surface-subtle);
+  transition: background-color 1s ease;
+}
+
+.theme-divider {
+  border-color: var(--surface-border);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-gold {
+  color: var(--accent-gold);
+}
+
+.theme-gold-bg {
+  background-color: var(--accent-gold-soft);
+}
+
+.font-quran {
+  font-family: "Amiri", "Traditional Arabic", Georgia, serif;
+  line-height: 2.15;
+}
+
+/* Isolated Mushaf reading surface — never affected by custom font color or background settings */
+.mushaf-sheet {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: rgba(0, 0, 0, 0.14);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.mushaf-sheet .mushaf-text {
+  color: #000000;
+}
+
+.mushaf-sheet .mushaf-muted {
+  color: #374151;
+}
+
+.mushaf-sheet .mushaf-accent {
+  color: #8a5a00;
+}
+
+.mushaf-sheet .mushaf-divider {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.mushaf-sheet .mushaf-marked {
+  background-color: rgba(198, 143, 30, 0.2);
+}
+
+.mushaf-sheet .mushaf-hover:hover {
+  background-color: rgba(0, 0, 0, 0.045);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@keyframes soft-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-in {
+  animation: soft-fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-in,
+  .animate-pulse-ring {
+    animation: none;
+  }
+  html,
+  .theme-card,
+  .theme-card-strong {
+    transition: none;
+  }
+}

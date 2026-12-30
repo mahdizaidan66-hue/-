@@ -1,0 +1,12 @@
+{
+  "appId": "com.nooralwilaya.prayer",
+  "appName": "نور الولاية",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#ffffff"
+  }
+}

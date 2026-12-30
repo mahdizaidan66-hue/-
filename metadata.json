@@ -1,0 +1,6 @@
+{
+  "name": "صلاة المؤمن",
+  "description": "تطبيق مواقيت الصلاة الجعفرية مع منبه تفاعلي، العداد الذكي ووضع المدرسة، التقويم الهجري والمناسبات الشيعية، تسبيحة الزهراء، الأدعية، القرآن الكريم والقبلة.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
